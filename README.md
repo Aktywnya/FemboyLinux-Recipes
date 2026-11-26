@@ -35,16 +35,18 @@ Fallback dla starego, płaskiego układu (`recipes/neovim.recipe`) nadal działa
 2. Zrób commit i tag (najlepiej pinowany commit, nie ruchome `main`).
 3. Ustaw w środowisku bootstrapu:
 
+Repo: https://github.com/Aktywnya/FemboyLinux-Recipes
+
 ```sh
-export FEMBOY_RECIPES_URL=https://github.com/<owner>/<repo>/archive/<commit>.tar.gz
+export FEMBOY_RECIPES_URL=https://github.com/Aktywnya/FemboyLinux-Recipes/archive/<commit>.tar.gz
 export FEMBOY_RECIPES_SHA256=<sha256 archiwum>
 ./build.sh repo update
 ```
 
-Bez `FEMBOY_RECIPES_URL` skrypt używa placeholderu
-`https://github.com/fem/femboy-recipes/archive/refs/heads/main.tar.gz` i przy
-błędzie pobierania zostawia lokalny mirror — dzięki temu bootstrap działa
-offline.
+Bez `FEMBOY_RECIPES_URL` skrypt używa pinowanego commitu
+`ee3893d8374d2214323c48900ab52aa7c5441d0a` i przy błędzie pobierania zostawia
+lokalny mirror — dzięki temu bootstrap działa offline. Branch can be requested
+przez `FEMBOY_RECIPES_REF=main`.
 
 ## Format przepisu
 
