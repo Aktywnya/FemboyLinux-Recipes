@@ -1,0 +1,9 @@
+name = util-linux
+version = 2.42.4
+source = http://deb.debian.org/debian/pool/main/u/util-linux/util-linux_2.42.4.orig.tar.xz
+sha256 = fbd62a100ab7bb8746ba0661255c3c48185b1e9021507c624da01fbc696330ec
+deps =
+configs =
+build = ./configure --prefix=/usr --build=x86_64-pc-linux-gnu --without-systemd --without-btrfs --without-audit --without-selinux --disable-use-tty-group --disable-static --disable-makeinstall-chown --disable-makeinstall-setuid --enable-agetty --enable-login
+build = make -j$JOBS
+build = make install DESTDIR=$DESTDIR

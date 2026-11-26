@@ -1,0 +1,11 @@
+name = fastfetch
+version = 2.71.0
+source = https://github.com/FastFetch-CLI/fastfetch/archive/refs/tags/2.71.0.tar.gz
+sha256 = e71d93de41e8e4b2554c36d2ae51758112a21ecf3a8c98605a2c689251e62987
+deps = glibc
+configs =
+# Przykład przenośnego przepisu: binaria budowane z -march=native nie są
+# przenośne, ale ten przepis jest. Wymaga cmake na hoście.
+build = cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/usr -DBUILD_TESTS=OFF
+build = cmake --build build -j$JOBS
+build = cmake --install build --prefix $DESTDIR/usr

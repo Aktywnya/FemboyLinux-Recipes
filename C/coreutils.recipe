@@ -1,0 +1,9 @@
+name = coreutils
+version = 9.12
+source = http://ftp.gnu.org/gnu/coreutils/coreutils-9.12.tar.xz
+sha256 = a480198559733e9b3da999e90543ac6f888a2caa544d8d664c5a1f17e528e210
+deps = gmp
+configs =
+build = ./configure --prefix=/usr --build=x86_64-pc-linux-gnu --without-selinux --disable-acl --without-openssl
+build = make -j$JOBS
+build = make install DESTDIR=$DESTDIR

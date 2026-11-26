@@ -1,0 +1,13 @@
+name = e2fsprogs
+version = 1.47.2
+source = http://deb.debian.org/debian/pool/main/e/e2fsprogs/e2fsprogs_1.47.2.orig.tar.gz
+sha256 = 6dcd67ff9d8b13274ba3f088e4318be4f5b71412cd863524423fc49d39a6371f
+deps =
+configs =
+build = ./configure --prefix=/usr --build=x86_64-pc-linux-gnu --disable-static --enable-elf-shlibs --disable-libuuid --disable-uuidd --disable-libblkid
+build = make -j$JOBS
+# e2fsprogs domyślnie woła hostowego ldconfig, który nie ma prawa zapisać
+# /etc/ld.so.cache~ i rzuca "Permission denied" (make to ignoreruje, ale
+# zaśmieca log). W sysrootcie budujemy cache osobno, więc wyłączamy to wołanie.
+build = make LDCONFIG=: install DESTDIR=$DESTDIR
+build = make LDCONFIG=: install-libs DESTDIR=$DESTDIR

@@ -1,0 +1,9 @@
+name = tar
+version = 1.35
+source = http://ftp.gnu.org/gnu/tar/tar-1.35.tar.xz
+sha256 = 4d62ff37342ec7aed748535323930c7cf94acf71c3591882b26a7ea50f3edc16
+deps =
+configs =
+build = ./configure --prefix=/usr --build=x86_64-pc-linux-gnu --with-gzip --with-bzip2=no --with-xz=no --with-lzma=no --with-zstd=no --disable-acl --without-posix-acls --without-xattrs
+build = make -j$JOBS
+build = make install DESTDIR=$DESTDIR

@@ -1,0 +1,16 @@
+name = glibc
+version = 2.44
+source = http://ftp.gnu.org/gnu/glibc/glibc-2.44.tar.xz
+sha256 = 37f600f2bef3c5e8300147059568b2a2e40a7ad6ccc65ce942556d49429cc667
+deps =
+configs = /etc/nsswitch.conf
+# Stage 2: własny glibc. Nie używamy go w pierwszym bootcie - Stage 0
+# pożycza loader i libc.so.6 od hosta, żeby móc w ogóle uruchomić thigh.
+build = mkdir -p build && cd build
+# glibc sam ustawia -std=gnu11 dla C; nasz -std=gnu17 z CFLAGS trafiłby
+# również do g++ (links-dso-program.cc) i wywołał błąd z -Werror.
+build = CFLAGS="${CFLAGS% -std=gnu17}" ../configure --prefix=/usr --build=x86_64-pc-linux-gnu --enable-shared --disable-static --disable-nscd --without-selinux
+build = make -j$JOBS
+build = make install DESTDIR=$DESTDIR
+# Uwaga: glibc sam instaluje poprawny loader w /lib64. Dodanie symlinku
+# "ld-linux-x86-64.so.2 -> ld-linux-x86-64.so.2" zepsułoby go (ELOOP).

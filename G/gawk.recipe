@@ -1,0 +1,9 @@
+name = gawk
+version = 5.3.2
+source = http://ftp.gnu.org/gnu/gawk/gawk-5.3.2.tar.xz
+sha256 = f8c3486509de705192138b00ef2c00bbbdd0e84c30d5c07d23fc73a9dc4cc9cc
+deps =
+configs =
+build = ./configure --prefix=/usr --build=x86_64-pc-linux-gnu --without-readline --without-libsigsegv-prefix
+build = make -j$JOBS
+build = make install DESTDIR=$DESTDIR

@@ -1,0 +1,9 @@
+name = procps
+version = 4.0.7
+source = http://deb.debian.org/debian/pool/main/p/procps/procps_4.0.7.orig.tar.xz
+sha256 = 36dd88bb129cbaad5c5481cddde6dd16ab533e677cf99c424f0bb63f555f7e47
+deps =
+configs =
+build = ./configure --prefix=/usr --build=x86_64-pc-linux-gnu --disable-static --without-ncurses
+build = make -j$JOBS
+build = make install DESTDIR=$DESTDIR

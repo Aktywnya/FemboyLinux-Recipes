@@ -1,0 +1,10 @@
+name = bash
+version = 5.3
+source = http://ftp.gnu.org/gnu/bash/bash-5.3.tar.gz
+sha256 = 0d5cd86965f869a26cf64f4b71be7b96f90a3ba8b3d74e27e8e9d9d5550f31ba
+deps =
+configs =
+build = ./configure --prefix=/usr --bindir=/bin --build=x86_64-pc-linux-gnu --with-installed-readline=no --without-bash-malloc --enable-readline
+build = make -j$JOBS
+build = make install DESTDIR=$DESTDIR
+build = ln -sf bash $DESTDIR/bin/sh

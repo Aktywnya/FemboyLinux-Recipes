@@ -1,0 +1,9 @@
+name = thigh
+version = 0.1.0
+source =
+sha256 =
+deps =
+configs =
+# Meta-przepis: bootstrapuje już skompilowany binarnik z katalogu THIGH_SRC_DIR.
+build = mkdir -p $DESTDIR/usr/bin
+build = cp "$THIGH_SRC_DIR/thigh" $DESTDIR/usr/bin/thigh

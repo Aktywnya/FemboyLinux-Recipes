@@ -1,0 +1,11 @@
+name = dinit
+version = 0.22.1
+source = https://github.com/davmac314/dinit/releases/download/v0.22.1/dinit-0.22.1.tar.xz
+sha256 = 959b35c171452ecfbc09379b516517dadd675350eebc57ca54aebedda05d9adf
+deps =
+configs =
+build = ./configure --prefix=/usr --bindir=/usr/bin --sbindir=/usr/sbin --platform=Linux --shutdown-prefix=dinit-
+build = make -j$JOBS
+build = make install DESTDIR=$DESTDIR
+build = mkdir -p $DESTDIR/sbin
+build = ln -sf ../usr/bin/dinit $DESTDIR/sbin/init

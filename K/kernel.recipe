@@ -1,0 +1,12 @@
+name = kernel
+version = 6.18.65
+source = https://cdn.kernel.org/pub/linux/kernel/v6.x/linux-6.18.65.tar.xz
+sha256 = c92606f956f09dc50b5a0e2af9e86763fce27ada1647de97f8d1ac8cfc95801d
+deps =
+configs =
+build = cp "$THIGH_CONFIG_DIR/kernel.config" .config
+build = make olddefconfig
+build = make -j$JOBS
+build = mkdir -p $DESTDIR/boot
+build = cp arch/x86_64/boot/bzImage $DESTDIR/boot/vmlinuz
+build = cp .config $DESTDIR/boot/config-6.18.65
