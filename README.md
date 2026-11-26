@@ -43,10 +43,11 @@ export FEMBOY_RECIPES_SHA256=<sha256 archiwum>
 ./build.sh repo update
 ```
 
-Bez `FEMBOY_RECIPES_URL` skrypt używa pinowanego commitu
-`ee3893d8374d2214323c48900ab52aa7c5441d0a` i przy błędzie pobierania zostawia
-lokalny mirror — dzięki temu bootstrap działa offline. Branch can be requested
-przez `FEMBOY_RECIPES_REF=main`.
+Bez `FEMBOY_RECIPES_URL` bootstrap używa commitu pinowanego w
+`scripts/fetch-recipes.sh` (w repozytorium `FemboyLinux`) — ten pin nie jest
+trzymany w tym repo, żeby nie był samoakreferencyjny. Przy błędzie pobierania
+zostaje lokalny mirror, więc bootstrap działa offline. Świadomie wybraną gałąź
+można pobrać przez `FEMBOY_RECIPES_REF=main`.
 
 ## Format przepisu
 
