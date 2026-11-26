@@ -1,51 +1,26 @@
-# `thigh` recipe repository 💗
+# thigh recipe repository 💗
 
-This is the source of truth for Femboy Linux recipes. The local `recipes/`
-directory in the bootstrap tree is a generated mirror fetched by
-`scripts/fetch-recipes.sh` from GitHub.
+This is the source of truth for Femboy Linux recipes. The `recipes/` directory
+in the bootstrap tree is a working copy; end users never edit it.
 
-## Channels, not per-edit pins
-
-By default bootstrap follows a **rolling channel** (`main`). You do **not**
-bump a hash in `FemboyLinux` every time a recipe changes. Instead:
-
-- the fetcher prints the exact channel commit and records it in
-  `.work/recipe-channel` (also shown by `./build.sh status`);
-- every recipe pins the **source tarball** with `sha256`, so build inputs stay
-  reproducible even when the channel moves;
-- `thigh dress` compares installed versions with the new recipes and rebuilds
-  only what changed - no reinstall needed;
-- if the network is down, the last local mirror is kept and bootstrap continues.
-
-For reproducible releases / CI, pin explicitly:
-
-```sh
-export FEMBOY_RECIPES_PIN=<commit-sha>
-# or: export FEMBOY_RECIPES_URL=https://github.com/.../archive/<commit>.tar.gz
-#     export FEMBOY_RECIPES_SHA256=<archive-sha256>
-./build.sh repo update
-```
-
-`scripts/pin-recipes.sh <commit>` prints those two exports for a pushed commit.
-A different rolling channel can be selected with `FEMBOY_RECIPES_CHANNEL=<name>`.
+Repository: https://github.com/Aktywnya/FemboyLinux-Recipes
 
 ## Layout
 
-Recipes are grouped by the first letter of their name:
+Recipes are sorted by the first letter of the package name:
 
 ```
 recipes/
   F/fastfetch.recipe
-  F/findutils.recipe
   G/glibc.recipe
   N/neovim.recipe      # example - add your own
   T/thigh.recipe
 ```
 
-- `a–z` → `A–Z`
-- digits and special characters → `_/`
+- `a-z` -> `A-Z`
+- digits and other characters -> `_/`
 
-`thigh` finds a recipe without needing the folder:
+`thigh` finds a recipe without the directory:
 
 ```sh
 thigh peek neovim
@@ -56,18 +31,33 @@ The old flat layout (`recipes/neovim.recipe`) still works as a fallback.
 
 ## Publishing changes
 
-Repo: https://github.com/Aktywnya/FemboyLinux-Recipes
+1. Add or change `X/name.recipe`, with a pinned `source` and `sha256`.
+2. Commit and push to `main`.
+3. Users update the system from inside Femboy Linux:
 
-1. Add or edit `X/name.recipe` and update its `version` / `sha256`.
-2. Commit and push to `main` (or to your chosen channel).
-3. On the bootstrap host: `./build.sh repo update`.
-4. In an existing system: `thigh dress` rebuilds changed packages.
+```sh
+thigh refresh     # HTTPS fetch of this repo -> /var/lib/thigh/repo
+thigh dress       # rebuild packages whose version changed
+```
 
-If you change a recipe without bumping `version`, `thigh dress` will not see an
-upgrade - bump the version when the built output changes.
+`thigh refresh` is the equivalent of `apt update` / `pacman -Sy`: it only
+replaces metadata. `./build.sh repo update` is a bootstrap/developer tool and
+is not part of the installed system.
+
+## thigh itself
+
+The package manager lives in a separate repository:
+https://github.com/Aktywnya/FemboyLinux-Thigh
+
+`T/thigh.recipe` builds it from a pinned commit. `thigh crush thigh` upgrades
+the package manager like any other package - no rebootstrap, no reinstall.
 
 ## Recipe format
 
-`name`, `version`, `source`, `sha256`, `deps`, `configs`, and one or more
-`build = ...` lines (continued with `\`). Every tarball must have a pinned
+`name`, `version`, `source`, `sha256`, `deps`, `configs` and one or more
+`build = ...` lines (continuation with `\`). Every tarball must have a pinned
 `sha256`; `thigh` verifies it before building.
+
+Single-file sources ending in `.pem` or `.crt` (for example the pinned Mozilla
+CA bundle in `C/ca-certificates.recipe`) are copied verbatim instead of being
+unpacked as tarballs.

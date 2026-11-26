@@ -1,0 +1,10 @@
+name = ca-certificates
+version = 2025-07-15
+source = https://curl.se/ca/cacert-2025-07-15.pem
+sha256 = 7430e90ee0cdca2d0f02b1ece46fbf255d5d0408111f009638e3b892d6ca089c
+deps =
+configs =
+# Pinned Mozilla CA bundle from curl.se. thigh uses it to verify GitHub TLS.
+build = mkdir -p $DESTDIR/etc/ssl/certs
+build = cp cacert-2025-07-15.pem $DESTDIR/etc/ssl/certs/ca-certificates.crt
+build = chmod 644 $DESTDIR/etc/ssl/certs/ca-certificates.crt

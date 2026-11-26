@@ -1,9 +1,9 @@
 name = thigh
-version = 0.1.0
-source =
-sha256 =
+version = 0.2.0
+source = https://github.com/Aktywnya/FemboyLinux-Thigh/archive/978c2ad13ad52dc4d32e02c3929ab6ffdb295fd9.tar.gz
+sha256 = 4f4cb936cd8dfb4a3903c1c31bd5e58b0f501b2856386e7ad19ab0d5cab5942f
 deps =
 configs =
-# Meta-przepis: bootstrapuje już skompilowany binarnik z katalogu THIGH_SRC_DIR.
-build = mkdir -p $DESTDIR/usr/bin
-build = cp "$THIGH_SRC_DIR/thigh" $DESTDIR/usr/bin/thigh
+# Real package: rebuild thigh from its own pinned source repository.
+build = make -j$JOBS
+build = make install DESTDIR=$DESTDIR PREFIX=/usr
