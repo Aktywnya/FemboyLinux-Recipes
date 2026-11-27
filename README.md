@@ -36,13 +36,12 @@ The old flat layout (`recipes/neovim.recipe`) still works as a fallback.
 3. Users update the system from inside Femboy Linux:
 
 ```sh
-thigh refresh     # HTTPS fetch of this repo -> /var/lib/thigh/repo
-thigh dress       # rebuild packages whose version changed
+thigh dress       # HTTPS fetch of this repo, then rebuild changed packages
 ```
 
-`thigh refresh` is the equivalent of `apt update` / `pacman -Sy`: it only
-replaces metadata. `./build.sh repo update` is a bootstrap/developer tool and
-is not part of the installed system.
+`dress` is the one universal update command: it combines `apt update` and
+`apt upgrade`. `THIGH_OFFLINE=1` reuses cached metadata. `./build.sh repo update`
+is a bootstrap/developer tool and is not part of the installed system.
 
 ## thigh itself
 
@@ -54,9 +53,16 @@ the package manager like any other package - no rebootstrap, no reinstall.
 
 ## Recipe format
 
-`name`, `version`, `source`, `sha256`, `deps`, `configs` and one or more
-`build = ...` lines (continuation with `\`). Every tarball must have a pinned
-`sha256`; `thigh` verifies it before building.
+`name`, `version`, `source`, `sha256`, `deps`, `configs`, optional
+`flags = nostd` (keep native C/C++ language defaults, used by gcc/llvm) and one
+or more `build = ...` lines (continuation with `\`). Every tarball must have a
+pinned `sha256`; `thigh` verifies it before building.
+
+## Dev tools
+
+`make`, `binutils`, `gmp`, `mpfr`, `mpc` and `gcc` are part of the default image
+so source rebuilds work on the installed system. `cmake` and `llvm` are pinned
+recipes too, but are optional (large builds, not in the default `CRUSH_LIST`).
 
 Single-file sources ending in `.pem` or `.crt` (for example the pinned Mozilla
 CA bundle in `C/ca-certificates.recipe`) are copied verbatim instead of being

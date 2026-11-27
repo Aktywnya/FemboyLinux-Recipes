@@ -1,0 +1,12 @@
+name = llvm
+version = 20.1.8
+source = https://github.com/llvm/llvm-project/releases/download/llvmorg-20.1.8/llvm-project-20.1.8.src.tar.xz
+sha256 = 6898f963c8e938981e6c4a302e83ec5beb4630147c7311183cf61069af16333d
+deps = gcc cmake make
+configs =
+flags = nostd
+# Optional dev tool (Clang + LLVM). Not in the default CRUSH_LIST: it needs
+# cmake from this repo and a lot of disk/time.
+build = PATH="$DESTDIR/usr/bin:$PATH" cmake -S llvm -B build -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/usr -DLLVM_ENABLE_PROJECTS=clang -DLLVM_TARGETS_TO_BUILD=X86 -DLLVM_INCLUDE_TESTS=OFF -DLLVM_INCLUDE_EXAMPLES=OFF -DLLVM_INCLUDE_BENCHMARKS=OFF
+build = PATH="$DESTDIR/usr/bin:$PATH" cmake --build build -j$JOBS
+build = PATH="$DESTDIR/usr/bin:$PATH" cmake --install build --prefix $DESTDIR/usr

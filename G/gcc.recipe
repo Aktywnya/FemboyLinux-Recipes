@@ -1,0 +1,11 @@
+name = gcc
+version = 16.2.0
+source = https://ftp.gnu.org/gnu/gcc/gcc-16.2.0/gcc-16.2.0.tar.xz
+sha256 = e6738e29597f733270731aa90600f37ffdc045079dfc27ec7e8192cc81085c3e
+deps = gmp mpfr mpc make binutils
+configs =
+flags = nostd
+build = mkdir -p build
+build = cd build && ../configure --prefix=/usr --disable-multilib --disable-nls --disable-werror --disable-bootstrap --enable-languages=c,c++ --without-isl --with-gmp=/usr --with-mpfr=/usr --with-mpc=/usr
+build = make -C "$SRC/build" -j$JOBS
+build = make -C "$SRC/build" install DESTDIR=$DESTDIR

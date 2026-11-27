@@ -1,0 +1,10 @@
+name = cmake
+version = 3.31.6
+source = https://github.com/Kitware/CMake/releases/download/v3.31.6/cmake-3.31.6.tar.gz
+sha256 = 653427f0f5014750aafff22727fb2aa60c6c732ca91808cfb78ce22ddd9e55f0
+deps = gcc make
+configs =
+# Optional dev tool: not part of the default live ISO build.
+build = ./bootstrap --prefix=/usr --parallel=$JOBS
+build = make -j$JOBS
+build = make install DESTDIR=$DESTDIR
