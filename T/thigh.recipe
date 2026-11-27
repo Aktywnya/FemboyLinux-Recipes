@@ -1,7 +1,7 @@
 name = thigh
-version = 0.3.1
-source = https://github.com/Aktywnya/FemboyLinux-Thigh/archive/eee7d0ff2603ab3b0a3a7c404d309776c98f7926.tar.gz
-sha256 = 143ee9c0f181651011bf08678e478e70d4a2a41011c65b49c8f133e44821c8ff
+version = 0.3.2
+source = https://github.com/Aktywnya/FemboyLinux-Thigh/archive/4c63987cbb6ec561d70e6df53c8471196f2bde8f.tar.gz
+sha256 = bd7dc92e4549772826417e44a9eaeed18ba0bfbe6f038447d67fc9144a00e2ae
 deps =
 configs =
 # Real package: rebuild thigh from its own pinned source repository.
