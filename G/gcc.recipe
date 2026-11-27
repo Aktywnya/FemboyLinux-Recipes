@@ -9,3 +9,4 @@ build = mkdir -p build
 build = cd build && ../configure --prefix=/usr --disable-multilib --disable-nls --disable-werror --disable-bootstrap --enable-languages=c,c++ --without-isl --without-zstd --with-gmp=/usr --with-mpfr=/usr --with-mpc=/usr
 build = make -C "$SRC/build" -j$JOBS
 build = make -C "$SRC/build" install DESTDIR=$DESTDIR
+build = ln -sfn gcc $DESTDIR/usr/bin/cc
