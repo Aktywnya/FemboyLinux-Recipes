@@ -4,6 +4,6 @@ source = https://ftp.gnu.org/gnu/binutils/binutils-2.44.tar.xz
 sha256 = ce2017e059d63e67ddb9240e9d4ec49c2893605035cd60e92ad53177f4377237
 deps = make
 configs =
-build = ./configure --prefix=/usr --disable-nls --disable-werror --disable-shared --disable-multilib --disable-gprofng
+build = ./configure --prefix=/usr --disable-nls --disable-werror --disable-shared --disable-multilib --disable-gprofng --without-zstd --without-debuginfod
 build = make -j$JOBS
 build = make install DESTDIR=$DESTDIR
